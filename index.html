@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amazon Clone — Optimized</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">A<span>mazon</span>Clone</div>
+    <div class="search">
+      <input id="searchInput" placeholder="Search products, brands and more..." />
+      <button id="searchBtn">Search</button>
+    </div>
+    <div class="cart-btn" id="cartBtn">Cart (<span id="cartCount">0</span>)</div>
+  </header>
+
+  <main class="main">
+    <aside class="sidebar" postion : fixed>
+      <h3>Categories</h3>
+      <ul id="categories">
+        <li data-cat="all" class="active">All</li>
+        <li data-cat="electronics">Electronics</li>
+        <li data-cat="fashion">Fashion</li>
+        <li data-cat="books">Books</li>
+        <li data-cat="home">Home</li>
+        <li data-cat="accessories">Accessories</li>
+      </ul>
+      <hr/>
+      <h4>Filters</h4>
+      <label><input type="checkbox" id="primeOnly" /> Prime only</label>
+    </aside>
+
+    <section class="products-section">
+      <div class="controls">
+        <div>Sort:
+          <select id="sortSelect">
+            <option value="default">Default</option>
+            <option value="price-asc">Price — Low to High</option>
+            <option value="price-desc">Price — High to Low</option>
+            <option value="rating-desc">Rating — High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="cart-drawer hidden">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <div>Total: ₹<span id="cartTotal">0</span></div>
+      <button id="checkoutBtn">Checkout</button>
+      <button id="closeCartBtn">Close</button>
+    </div>
+  </div>
+
+  <template id="productCardTpl">
+    <div class="card">
+      <img class="card-img" src="" alt="product" />
+      <div class="card-body">
+        <h4 class="card-title"></h4>
+        <div class="card-desc"></div>
+        <div class="card-meta">₹<span class="price"></span> • ⭐ <span class="rating"></span></div>
+        <div class="card-actions">
+          <button class="addBtn">Add to Cart</button>
+          <button class="detailBtn">Details</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
